@@ -1,0 +1,26 @@
+# builds the eleventy site on pull requests, without deploying
+name: Build
+
+on:
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+      - name: Install npm dependencies
+        run: npm ci
+      - name: Build Eleventy
+        run: npm run build
