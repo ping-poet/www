@@ -5,7 +5,7 @@
     "clean": "rm -rf _site",
     "build": "npm run clean; run-p build:*",
     "build:11ty": "npx @11ty/eleventy",
-    "build:css": "parcel build --dist-dir _site/style content/style/style.scss",
+    "build:css": "false && parcel build --dist-dir _site/style content/style/style.scss",
     "build:js": "parcel build --dist-dir _site/js content/js/main.js",
     "build:images": "parcel build --dist-dir _site/images content/images/**/*",
     "start": "npm run clean; run-p watch:*",
